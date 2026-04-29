@@ -19,14 +19,14 @@ const AboutSection = () => {
               <div className="relative aspect-[3/4] overflow-hidden border border-border bg-card">
                 <img
                   src={MENS_HAIRCUT_IMAGES[0]}
-                  alt="Men's haircut at Blessed By Jesus"
+                  alt="Fade and beard — SKILLZ Hair Studio work"
                   className="h-full w-full object-cover"
                   loading="lazy"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
                 <div className="absolute inset-6 border border-primary/15 pointer-events-none" />
                 <div className="absolute bottom-8 left-0 right-0 z-10 px-8 text-center">
-                  <p className="font-body text-[10px] uppercase tracking-[0.4em] text-primary/90">Est. 2013</p>
+                  <p className="font-body text-[10px] uppercase tracking-[0.4em] text-primary/90">Est. 2015</p>
                   <p className="font-editorial mt-3 italic text-lg text-primary/80">Look sharp. Walk out confident.</p>
                 </div>
               </div>
@@ -47,14 +47,14 @@ const AboutSection = () => {
               <h2 className="editorial-heading text-5xl uppercase leading-[1.05] tracking-tight text-foreground md:text-6xl mb-8">
                 About Our
                 <br />
-                <span className="italic text-primary/80">Barbershop</span>
+                <span className="italic text-primary/80">Hair Studio</span>
               </h2>
 
               <div className="mb-10 grid grid-cols-2 gap-8 border-y border-border py-8">
                 {[
                   { icon: Scissors, label: "Precision-first", desc: "Clean fades & sharp lineups" },
                   { icon: Heart, label: "Community First", desc: "More than just a haircut" },
-                  { icon: Clock, label: "13+ Years", desc: "Of perfecting the craft" },
+                  { icon: Clock, label: "10+ Years", desc: "Of perfecting the craft" },
                   { icon: MapPin, label: "Your Neighborhood", desc: "Local & accessible" },
                 ].map((item) => (
                   <div key={item.label} className="flex items-start gap-3">
@@ -70,14 +70,14 @@ const AboutSection = () => {
               </div>
 
               <p className="mb-6 font-body text-sm leading-[1.8] text-muted-foreground">
-                Blessed By Jesus Barbershop is built on community, consistency, and the craft of making every client look and feel their best. Every haircut is an act of care — sharp lines, clean finishes, and the confidence to walk out ready for whatever&apos;s next.
+                SKILLZ Hair Studio is built on community, consistency, and the craft of making every client look and feel their best. Walk-ins are always welcome, and appointments are available through theCut app. Every cut is an act of care — sharp lines, clean finishes, and the confidence to walk out ready for whatever&apos;s next.
               </p>
               <p className="mb-10 font-body text-sm leading-[1.8] text-muted-foreground">
-                Our barbers are more than skilled — they're passionate. With years of experience in fades, tapers, beard work, and everything in between, we bring precision and heart to every chair.
+                Our licensed self-contracted barbers are more than skilled — they're passionate. Barbercide certified and accepting all payment options including Cash, Credit/Debit, Zelle, CashApp, and ApplePay, we bring precision and heart to every chair in Seattle.
               </p>
 
               <p className="font-editorial italic text-lg text-foreground/60">
-                "We believe great style starts with a clean canvas and a steady hand — respecting the craft and delivering results that speak for themselves."
+                "We believe great style starts with a clean canvas and a steady hand — see you in the chair."
               </p>
             </div>
           </FadeIn>

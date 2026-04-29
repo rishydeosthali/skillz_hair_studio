@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         display: ["var(--font-display)"],
         body: ["var(--font-body)"],
+        headline: ["var(--font-headline)"],
       },
       colors: {
         border: "hsl(var(--border))",

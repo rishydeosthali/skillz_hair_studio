@@ -3,28 +3,20 @@ import { motion } from "framer-motion";
 import { MENS_HAIRCUT_IMAGES } from "@/data/mensHaircuts";
 
 const alts = [
-  "Precision fade and lineup",
-  "Braids with taper fade",
-  "Sharp skin fade finish",
-  "Design work and texture",
-  "Kids cut and fade",
-  "Burst fade style",
-  "Waves and beard blend",
-  "Classic taper",
-  "Men's haircut showcase",
+  "Fade + beard — portrait",
+  "Intricate braids — top view",
+  "Cornrow braids with fade",
+  "LV design cut — back view",
+  "Kid's fade and curly top",
 ] as const;
 
 /** Gold eyebrow + bold sans title — Trappin-style vertical cards */
 const galleryCards = [
-  { label: "Featured", title: "Design & detail" },
-  { label: "Inside the shop", title: "Fresh chair work" },
-  { label: "Lineups", title: "Crisp edges" },
-  { label: "Fades", title: "Skin & taper" },
-  { label: "Young kings", title: "Clean youth cuts" },
-  { label: "Style", title: "Texture & finish" },
-  { label: "Waves", title: "Precision blend" },
-  { label: "Classics", title: "Traditional taper" },
-  { label: "Finish", title: "The full look" },
+  { label: "Featured", title: "Fade & beard" },
+  { label: "Braids", title: "Intricate design" },
+  { label: "Cornrows", title: "Braids + fade" },
+  { label: "Design work", title: "Custom cut art" },
+  { label: "Young kings", title: "Clean youth cut" },
 ] as const;
 
 const WorkShowcaseSection = () => {
@@ -66,7 +58,7 @@ const WorkShowcaseSection = () => {
                   <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-black/40">
                     <img
                       src={src}
-                      alt={alts[i] ?? "Blessed By Jesus haircut"}
+                      alt={alts[i] ?? "SKILLZ Hair Studio haircut"}
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       loading={i < 3 ? "eager" : "lazy"}
                       decoding="async"

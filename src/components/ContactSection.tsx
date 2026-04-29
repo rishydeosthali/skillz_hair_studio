@@ -1,9 +1,7 @@
 import FadeIn from "./FadeIn";
-import type { LucideIcon } from "lucide-react";
-import { Phone, MapPin, Clock } from "lucide-react";
 
 type ContactCard = {
-  icon: LucideIcon;
+  eyebrow: string;
   title: string;
   line1: string;
   line2?: string;
@@ -13,26 +11,29 @@ type ContactCard = {
 
 const contactCards: ContactCard[] = [
   {
-    icon: Phone,
+    eyebrow: "Call",
     title: "Call Us",
-    line1: "(214) 694-3634",
+    line1: "(206) 618-1777",
     line2: "Walk-ins welcome",
-    tel: "+12146943634",
+    tel: "+12066181777",
   },
   {
-    icon: MapPin,
+    eyebrow: "Visit",
     title: "Visit Us",
-    line1: "401 N Central Expy, Suite 500",
-    line2: "The Diamond Barbershop",
-    line3: "Richardson, TX 75080",
-  },
-  {
-    icon: Clock,
-    title: "Hours",
-    line1: "7:00 AM – 11:59 PM",
-    line2: "Open daily",
+    line1: "1537 NE 145th St",
+    line2: "Seattle, WA 98155",
   },
 ];
+
+const hours = [
+  { day: "Mon", time: "Closed" },
+  { day: "Tue", time: "10:00 AM - 7:00 PM" },
+  { day: "Wed", time: "10:00 AM - 7:00 PM" },
+  { day: "Thu", time: "10:00 AM - 7:00 PM" },
+  { day: "Fri", time: "10:00 AM - 8:00 PM" },
+  { day: "Sat", time: "9:00 AM - 6:00 PM" },
+  { day: "Sun", time: "11:00 AM - 4:00 PM" },
+] as const;
 
 const ContactSection = () => {
   return (
@@ -65,33 +66,71 @@ const ContactSection = () => {
 
           {/* Right cards */}
           <div className="lg:col-span-7">
-            <div className="grid grid-cols-1 gap-px bg-border md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
               {contactCards.map((item, i) => (
-                <FadeIn key={item.title} delay={i * 0.12}>
-                  <div className="group flex h-full flex-col bg-card p-8 text-center transition-all duration-500 hover:bg-secondary/40">
-                    <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center border border-border text-primary/60 transition-all duration-500 group-hover:border-primary/30 group-hover:text-primary">
-                      <item.icon className="h-5 w-5" />
+                <FadeIn key={item.title} delay={i * 0.1} className="h-full">
+                  <div className="group relative flex flex-col overflow-hidden border border-border/70 bg-card px-7 py-8 transition-all duration-500 hover:border-primary/25 hover:bg-secondary/30 md:px-8">
+                    <div className="gold-line mb-6 h-px w-10 transition-all duration-500 group-hover:w-16" />
+                    <div className="mb-3">
+                      <p className="font-body text-[10px] uppercase tracking-[0.3em] text-primary/70">
+                        {item.eyebrow}
+                      </p>
+                      <h3 className="mt-3 font-display text-2xl font-semibold text-foreground">
+                        {item.title}
+                      </h3>
                     </div>
-                    <h3 className="mb-3 font-display text-base font-semibold text-foreground">{item.title}</h3>
                     {item.tel ? (
                       <a
                         href={`tel:${item.tel}`}
-                        className="font-body text-sm text-muted-foreground transition-colors hover:text-primary"
+                        className="font-body text-base text-foreground transition-colors hover:text-primary"
                       >
                         {item.line1}
                       </a>
                     ) : (
-                      <p className="font-body text-sm text-muted-foreground">{item.line1}</p>
+                      <p className="font-body text-base text-foreground">{item.line1}</p>
                     )}
                     {item.line2 ? (
-                      <p className="mt-1 font-body text-xs text-muted-foreground/70">{item.line2}</p>
+                      <p className="mt-2 font-body text-sm text-muted-foreground/75">{item.line2}</p>
                     ) : null}
                     {item.line3 ? (
-                      <p className="mt-1 font-body text-xs text-muted-foreground/70">{item.line3}</p>
+                      <p className="mt-1 font-body text-sm text-muted-foreground/75">{item.line3}</p>
                     ) : null}
                   </div>
                 </FadeIn>
               ))}
+
+              <FadeIn delay={0.22} className="h-full">
+                <div className="relative h-full min-h-[260px] overflow-hidden border border-primary/20 bg-gradient-to-br from-card via-card to-secondary/30 px-7 py-8 md:px-8">
+                  <div className="pointer-events-none absolute right-0 top-0 h-28 w-28 rounded-full bg-primary/10 blur-3xl" />
+                  <div className="relative">
+                    <div className="gold-line mb-6 h-px w-12" />
+                    <p className="font-body text-[10px] uppercase tracking-[0.3em] text-primary/75">
+                      Hours
+                    </p>
+                    <h3 className="mt-3 font-display text-2xl font-semibold text-foreground">
+                      This Week
+                    </h3>
+                    <div className="mt-6 space-y-3">
+                      {hours.map((entry) => (
+                        <div
+                          key={entry.day}
+                          className="flex items-center justify-between border-b border-border/40 pb-3 last:border-b-0 last:pb-0"
+                        >
+                          <span className="pr-4 font-body text-sm uppercase tracking-[0.18em] text-muted-foreground/70">
+                            {entry.day}
+                          </span>
+                          <span className="text-right font-body text-sm text-foreground/90">
+                            {entry.time}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mt-6 font-body text-xs text-muted-foreground/65">
+                      Placeholder shop hours for now.
+                    </p>
+                  </div>
+                </div>
+              </FadeIn>
             </div>
           </div>
         </div>

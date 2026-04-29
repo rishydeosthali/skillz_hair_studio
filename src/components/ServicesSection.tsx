@@ -1,110 +1,98 @@
 import FadeIn from "./FadeIn";
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
-import {
-  BOOKSY_BUSINESS_URL,
-  BOOKSY_OTHER_SERVICES,
-  BOOKSY_POPULAR_SERVICES,
-} from "@/data/booksyServices";
-import { MENS_HAIRCUT_IMAGES } from "@/data/mensHaircuts";
+import { ArrowUpRight } from "lucide-react";
+import { BOOKSY_BUSINESS_URL, BOOKSY_SERVICES } from "@/data/booksyServices";
 
-/** Four cuts — vertical stack for the narrow column between intro + services */
-const SERVICES_COLLAGE = [
-  MENS_HAIRCUT_IMAGES[0],
-  MENS_HAIRCUT_IMAGES[1],
-  MENS_HAIRCUT_IMAGES[2],
-  MENS_HAIRCUT_IMAGES[3],
+/** One shop photo per service — unique shots from the portfolio */
+const SERVICE_IMAGES = [
+  "/skillz/sk05.jpg",   // Men's Haircut — curly top skin fade
+  "/skillz/sk10.jpg",   // Men's Haircut with Beard — kid's clean fade
+  "/skillz/sk03.jpeg",  // Beard Shaping — waves + beard blend
+  "/skillz/sk04.jpeg",  // Full Service — artistic design cut
 ] as const;
 
-/** Slight alternating tilt + nudge so the stack reads like a tight vertical deck */
-const verticalStackMeta = [
-  { rotate: -4, x: -5 },
-  { rotate: 3, x: 6 },
-  { rotate: -2.5, x: -4 },
-  { rotate: 4, x: 5 },
-] as const;
+function ServiceCard({
+  service,
+  image,
+  index,
+}: {
+  service: (typeof BOOKSY_SERVICES)[number];
+  image: string;
+  index: number;
+}) {
+  const num = String(index + 1).padStart(2, "0");
 
-function ServicesCollage() {
   return (
-    <div
-      className="mx-auto flex w-full max-w-[280px] flex-col items-center pb-2 pt-2 sm:max-w-[300px] lg:max-w-[min(100%,280px)] lg:items-stretch xl:max-w-[300px]"
-      aria-label="Sample haircuts and styles"
-    >
-      {SERVICES_COLLAGE.map((src, i) => {
-        const m = verticalStackMeta[i];
-        return (
-          <motion.div
-            key={src}
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0, rotate: m.rotate, x: m.x }}
-            transition={{ duration: 0.48, delay: 0.06 * i, ease: [0.25, 0.4, 0.25, 1] }}
-            className={`relative aspect-[3/4] w-[90%] shrink-0 overflow-hidden rounded-[2px] border border-primary/30 bg-card shadow-[0_22px_50px_-20px_rgba(0,0,0,0.92),0_0_0_1px_rgba(255,255,255,0.06)] ring-1 ring-primary/10 ${
-              i > 0 ? "-mt-[38%] sm:-mt-[36%] lg:-mt-[34%]" : ""
-            }`}
-            style={{
-              zIndex: i + 1,
-              transformOrigin: "50% 100%",
-            }}
-          >
-            <img
-              src={src}
-              alt={`Men's haircut example ${i + 1}`}
-              className="h-full w-full object-cover"
-              loading={i < 2 ? "eager" : "lazy"}
-              decoding="async"
-              draggable={false}
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-white/[0.06]" />
-          </motion.div>
-        );
-      })}
-    </div>
-  );
-}
-
-function ServiceCard({ service }: { service: (typeof BOOKSY_POPULAR_SERVICES)[number] }) {
-  return (
-    <FadeIn>
-      <motion.div
-        whileHover={{ backgroundColor: "hsla(220, 18%, 12%, 1)" }}
-        className="group relative h-full cursor-pointer bg-card p-8 md:p-10"
+    <FadeIn delay={index * 0.07}>
+      <motion.article
+        whileHover={{ y: -4 }}
+        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+        className="group relative flex h-full flex-col overflow-hidden border border-border/60 bg-card transition-colors duration-300 hover:border-primary/30"
       >
-        <span className="mb-4 inline-block rounded-full border border-primary/25 bg-primary/10 px-3 py-1 font-body text-[9px] uppercase tracking-[0.2em] text-primary/90">
-          Save up to 10%
-        </span>
+        {/* ── Image ── */}
+        <div className="relative aspect-[4/3] w-full overflow-hidden">
+          <img
+            src={image}
+            alt={service.title}
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            loading={index < 2 ? "eager" : "lazy"}
+            draggable={false}
+          />
+          {/* gradient overlay */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
 
-        <div className="mb-6 flex h-12 w-12 items-center justify-center border border-border text-primary/60 transition-all duration-500 group-hover:border-primary/40 group-hover:text-primary">
-          <service.icon className="h-5 w-5" />
+          {/* number — bottom-left of image */}
+          <span className="absolute bottom-4 left-5 font-[family-name:var(--font-editorial)] text-4xl font-light italic text-primary/80">
+            {num}
+          </span>
+
+          {/* save badge — top-right */}
+          <span className="absolute right-4 top-4 rounded-full border border-primary/25 bg-black/60 px-3 py-1 font-body text-[9px] uppercase tracking-[0.2em] text-primary/80 backdrop-blur-sm">
+            Save up to 10%
+          </span>
         </div>
 
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-          <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-foreground md:text-xl">
-            {service.title}
-          </h3>
-          <div className="text-right">
-            <span className="editorial-heading text-3xl text-primary">{service.price}</span>
-            <p className="mt-0.5 font-body text-[11px] text-muted-foreground">
-              <span className="line-through opacity-60">{service.listPrice}</span>
-              <span className="mx-2 text-border">·</span>
+        {/* ── Body ── */}
+        <div className="flex flex-1 flex-col px-7 pb-7 pt-5 md:px-8 md:pb-8 md:pt-6">
+          {/* title + book */}
+          <div className="mb-3 flex items-start justify-between gap-4">
+            <h3 className="editorial-heading text-xl uppercase leading-tight tracking-tight text-foreground md:text-2xl">
+              {service.title}
+            </h3>
+            <a
+              href={BOOKSY_BUSINESS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 flex shrink-0 items-center gap-1 font-body text-[9px] font-semibold uppercase tracking-[0.28em] text-primary/70 transition-colors hover:text-primary"
+              onClick={(e) => e.stopPropagation()}
+            >
+              Book
+              <ArrowUpRight className="h-3 w-3" />
+            </a>
+          </div>
+
+          {/* description */}
+          <p className="mb-6 flex-1 font-body text-sm leading-relaxed text-muted-foreground">
+            {service.description}
+          </p>
+
+          {/* price + duration */}
+          <div className="flex items-baseline gap-2 border-t border-border/50 pt-5">
+            <span className="font-[family-name:var(--font-radiant)] text-2xl font-extralight tracking-tight text-primary">
+              {service.price}
+            </span>
+            <span className="font-body text-[11px] text-muted-foreground/55 line-through">
+              {service.listPrice}
+            </span>
+            <span className="ml-auto font-body text-[10px] uppercase tracking-[0.25em] text-muted-foreground/50">
               {service.duration}
-            </p>
+            </span>
           </div>
         </div>
-        <p className="font-body text-sm leading-relaxed text-muted-foreground">{service.description}</p>
 
-        <a
-          href={BOOKSY_BUSINESS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 font-body text-[10px] font-semibold uppercase tracking-[0.2em] text-primary transition-colors hover:text-primary/80"
-          onClick={(e) => e.stopPropagation()}
-        >
-          Book
-          <ExternalLink className="h-3 w-3" />
-        </a>
-
-        <div className="gold-line absolute bottom-0 left-0 h-px w-0 transition-all duration-700 group-hover:w-full" />
-      </motion.div>
+        {/* animated bottom gold line */}
+        <div className="gold-line absolute bottom-0 left-0 h-[1.5px] w-0 transition-all duration-500 group-hover:w-full" />
+      </motion.article>
     </FadeIn>
   );
 }
@@ -113,14 +101,17 @@ const ServicesSection = () => {
   return (
     <section
       id="services"
-      className="relative overflow-visible px-6 pb-24 pt-16 md:px-12 md:pb-28 md:pt-20 lg:px-20 lg:pb-32 lg:pt-24"
+      className="relative overflow-hidden px-6 pb-24 pt-16 md:px-12 md:pb-28 md:pt-20 lg:px-20 lg:pb-32 lg:pt-24"
     >
-      <div className="absolute top-0 right-0 h-[400px] w-[400px] rounded-full bg-primary/[0.03] blur-[100px]" />
+      {/* ambient glow */}
+      <div className="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px] rounded-full bg-primary/[0.03] blur-[120px]" />
+      <div className="pointer-events-none absolute bottom-0 left-0 h-[300px] w-[300px] rounded-full bg-primary/[0.025] blur-[100px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
+        {/* heading */}
         <FadeIn>
-          <div className="mx-auto mb-8 max-w-4xl px-2 text-center md:mb-10 md:px-4">
-            <div className="mb-3 flex items-center justify-center gap-3 md:mb-4">
+          <div className="mx-auto mb-14 max-w-4xl text-center md:mb-16">
+            <div className="mb-4 flex items-center justify-center gap-3">
               <div className="gold-line h-px w-10" />
               <span className="font-body text-[10px] uppercase tracking-[0.4em] text-primary/80">
                 Services
@@ -128,44 +119,44 @@ const ServicesSection = () => {
               <div className="gold-line h-px w-10" />
             </div>
             <h2 className="editorial-heading text-balance text-4xl leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-[clamp(2.75rem,5vw,4.25rem)]">
-              WE WORK FOR YOU
+              WHAT WE DO
             </h2>
-            <p className="font-editorial mt-2 text-xl italic text-primary/85 md:mt-2.5 md:text-2xl">
-              since 2013
+            <p className="font-editorial mt-3 text-xl italic text-primary/75 md:text-2xl">
+              Seattle, WA
             </p>
           </div>
         </FadeIn>
 
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-8 lg:gap-y-10">
-          {/* Mobile: services before collage */}
-          <div className="order-1 min-w-0 lg:order-2 lg:col-span-8">
-            <FadeIn>
-              <h3 className="mb-6 text-center font-[family-name:var(--font-radiant)] text-xs font-medium uppercase tracking-[0.35em] text-primary lg:text-left">
-                Popular services
-              </h3>
-            </FadeIn>
-            <div className="mb-14 grid grid-cols-1 gap-px bg-border md:grid-cols-3">
-              {BOOKSY_POPULAR_SERVICES.map((service, i) => (
-                <ServiceCard key={`popular-${i}`} service={service} />
-              ))}
-            </div>
-
-            <FadeIn>
-              <h3 className="mb-6 text-center font-[family-name:var(--font-radiant)] text-xs font-medium uppercase tracking-[0.35em] text-primary lg:text-left">
-                Other services
-              </h3>
-            </FadeIn>
-            <div className="grid grid-cols-1 gap-px bg-border md:grid-cols-2">
-              {BOOKSY_OTHER_SERVICES.map((service, i) => (
-                <ServiceCard key={`other-${i}`} service={service} />
-              ))}
-            </div>
-          </div>
-
-          <div className="relative z-10 order-2 flex justify-center lg:order-1 lg:sticky lg:top-28 lg:col-span-4 lg:self-start lg:justify-center lg:overflow-visible lg:px-2">
-            <ServicesCollage />
-          </div>
+        {/* 2 × 2 grid */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+          {BOOKSY_SERVICES.map((service, i) => (
+            <ServiceCard
+              key={service.title}
+              service={service}
+              image={SERVICE_IMAGES[i]}
+              index={i}
+            />
+          ))}
         </div>
+
+        {/* bottom CTA strip */}
+        <FadeIn delay={0.35}>
+          <div className="mt-10 flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-center sm:gap-6">
+            <p className="font-body text-[11px] uppercase tracking-[0.3em] text-muted-foreground/60">
+              All services bookable online · No hidden fees
+            </p>
+            <div className="hidden h-px w-10 bg-border sm:block" />
+            <a
+              href={BOOKSY_BUSINESS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-body text-[10px] font-semibold uppercase tracking-[0.25em] text-primary transition-colors hover:text-primary/70"
+            >
+              View all on theCut
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </FadeIn>
       </div>
     </section>
   );
